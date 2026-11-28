@@ -21,6 +21,8 @@ jobs:
       - run: flutter create . --project-name photo_enhancer --platforms=android
       - run: |
           sed -i 's/gradle-7\.[0-9.]*-all.zip/gradle-8.5-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/id "org.jetbrains.kotlin.android" version "[0-9.]*"/id "org.jetbrains.kotlin.android" version "2.0.21"/g' android/settings.gradle
+          sed -i "s/ext.kotlin_version = '[0-9.]*'/ext.kotlin_version = '2.0.21'/g" android/build.gradle
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
